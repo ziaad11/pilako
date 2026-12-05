@@ -1,334 +1,479 @@
-"use client";
 
-import { SignInButton, UserButton, useUser } from "@clerk/nextjs";
-
-const features = [
-  "Lead search",
-  "Campaign CRM",
-  "AI outreach",
-  "Lead scoring",
-  "Follow-up center",
-  "Revenue forecast",
+const plans = [
+  {
+    name: "STARTER",
+    price: "19",
+    description: "For traders getting started.",
+    features: [
+      "PILAKO Matrix indicator",
+      "TradingView access",
+      "Standard updates",
+      "Setup documentation",
+    ],
+  },
+  {
+    name: "PRO",
+    price: "39",
+    description: "For traders who want more.",
+    popular: true,
+    features: [
+      "Everything in Starter",
+      "Priority updates",
+      "Advanced documentation",
+      "Priority support",
+      "Early feature access",
+    ],
+  },
+  {
+    name: "LIFETIME",
+    price: "149",
+    description: "One payment. Long-term access.",
+    features: [
+      "PILAKO Matrix access",
+      "Lifetime indicator license",
+      "12 months of updates",
+      "Priority onboarding",
+    ],
+  },
 ];
 
-export default function Home() {
-  const { isSignedIn } = useUser();
+const features = [
+  {
+    number: "01",
+    icon: "◈",
+    title: "Market Structure",
+    description:
+      "Identify meaningful market structure shifts and key price zones with a structured approach.",
+  },
+  {
+    number: "02",
+    icon: "⌁",
+    title: "Smart Visualization",
+    description:
+      "A clean chart experience designed to help you focus on relevant market information.",
+  },
+  {
+    number: "03",
+    icon: "◎",
+    title: "Risk Awareness",
+    description:
+      "Plan entries, stop losses and targets with a clearer view of your trading decisions.",
+  },
+  {
+    number: "04",
+    icon: "⌘",
+    title: "TradingView Ready",
+    description:
+      "Access your indicator directly through TradingView after your license is approved.",
+  },
+];
 
+function Logo() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#020617] text-white">
-      <section className="relative px-6 py-8">
-        <div className="absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-300/20 blur-[140px]" />
-        <div className="absolute right-0 top-48 h-[420px] w-[420px] rounded-full bg-fuchsia-500/20 blur-[120px]" />
+    <a className="brand" href="#home" aria-label="Pilako Matrix home">
+      <span className="brand-symbol">P</span>
+      <span className="brand-name">
+        PILAKO<span>MATRIX</span>
+      </span>
+    </a>
+  );
+}
 
-        <div className="relative mx-auto max-w-[1500px]">
-          <nav className="flex items-center justify-between rounded-full border border-white/10 bg-white/[0.04] px-6 py-4 backdrop-blur">
-            <a href="/" className="text-2xl font-black">
-              Pilako<span className="text-cyan-300">.</span>
-            </a>
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
+}
 
-            <div className="flex items-center gap-3">
-              {!isSignedIn && (
-                <SignInButton mode="modal">
-                  <button className="rounded-full border border-white/15 px-5 py-2 text-sm font-bold hover:bg-white hover:text-black">
-                    Sign in
-                  </button>
-                </SignInButton>
-              )}
+export default function Home() {
+  return (
+    <main>
+      <nav className="navbar">
+        <div className="nav-inner">
+          <Logo />
 
-              {isSignedIn && (
-                <>
-                  <a
-                    href="/dashboard"
-                    className="rounded-full bg-cyan-300 px-5 py-2 text-sm font-black text-black hover:bg-cyan-200"
-                  >
-                    Dashboard
-                  </a>
-                  <UserButton />
-                </>
-              )}
-            </div>
-          </nav>
-
-          <div className="grid items-center gap-12 py-24 lg:grid-cols-[1fr_0.9fr]">
-            <div>
-              <div className="inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-200">
-                AI sales workspace for lead generation
-              </div>
-
-              <h1 className="mt-8 max-w-5xl text-6xl font-black leading-[0.95] tracking-tight md:text-8xl">
-                Find leads. Score them. Close faster.
-              </h1>
-
-              <p className="mt-8 max-w-2xl text-xl leading-8 text-slate-300">
-                Pilako turns local business search into a complete sales
-                pipeline with CRM, AI outreach, follow-ups, lead scoring, and
-                revenue forecasting.
-              </p>
-
-              <div className="mt-10 flex flex-wrap gap-4">
-                {!isSignedIn && (
-                  <SignInButton mode="modal">
-                    <button className="rounded-full bg-cyan-300 px-8 py-4 text-lg font-black text-black shadow-[0_0_60px_rgba(103,232,249,0.35)] hover:bg-cyan-200">
-                      Start free
-                    </button>
-                  </SignInButton>
-                )}
-
-                {isSignedIn && (
-                  <a
-                    href="/dashboard"
-                    className="rounded-full bg-cyan-300 px-8 py-4 text-lg font-black text-black shadow-[0_0_60px_rgba(103,232,249,0.35)] hover:bg-cyan-200"
-                  >
-                    Open dashboard
-                  </a>
-                )}
-
-                <a
-                  href="#pricing"
-                  className="rounded-full border border-white/15 bg-white/10 px-8 py-4 text-lg font-bold hover:bg-white hover:text-black"
-                >
-                  View pricing
-                </a>
-              </div>
-
-              <div className="mt-12 grid max-w-2xl grid-cols-2 gap-3 md:grid-cols-3">
-                {features.map((feature) => (
-                  <div
-                    key={feature}
-                    className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-bold text-slate-200"
-                  >
-                    ✓ {feature}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="absolute -inset-6 rounded-[3rem] bg-cyan-300/20 blur-3xl" />
-              <div className="relative rounded-[2.5rem] border border-white/10 bg-slate-950/80 p-5 shadow-2xl backdrop-blur">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div>
-                    <p className="text-sm text-slate-400">Executive dashboard</p>
-                    <h2 className="text-2xl font-black">Pipeline overview</h2>
-                  </div>
-                  <span className="rounded-full bg-green-400/10 px-4 py-2 text-sm font-bold text-green-200">
-                    Live
-                  </span>
-                </div>
-
-                <div className="mt-5 grid grid-cols-2 gap-4">
-                  {[
-                    ["Campaigns", "24"],
-                    ["Leads", "1,284"],
-                    ["Pipeline", "$48.5K"],
-                    ["Forecast", "$9.7K"],
-                  ].map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="rounded-3xl border border-white/10 bg-white/[0.05] p-5"
-                    >
-                      <p className="text-sm text-slate-400">{label}</p>
-                      <h3 className="mt-2 text-4xl font-black">{value}</h3>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-5 rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-                  <div className="flex items-center justify-between">
-                    <p className="font-black">Lead quality</p>
-                    <p className="text-sm text-cyan-300">AI scored</p>
-                  </div>
-
-                  <div className="mt-5 space-y-4">
-                    {[
-                      ["Hot leads", "72%", "bg-red-300"],
-                      ["Warm leads", "51%", "bg-yellow-300"],
-                      ["Cold leads", "24%", "bg-slate-300"],
-                    ].map(([label, width, color]) => (
-                      <div key={label}>
-                        <div className="mb-2 flex justify-between text-sm">
-                          <span className="text-slate-300">{label}</span>
-                          <span className="text-slate-400">{width}</span>
-                        </div>
-                        <div className="h-3 rounded-full bg-white/10">
-                          <div
-                            className={`h-3 rounded-full ${color}`}
-                            style={{ width }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-5">
-                  <p className="text-sm text-cyan-200">AI outreach preview</p>
-                  <p className="mt-3 text-sm leading-6 text-slate-300">
-                    “Hi Team, I noticed your company serves the local market. I
-                    had a quick idea that could help you reach more qualified
-                    customers this month...”
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="nav-links">
+            <a href="#features">Features</a>
+            <a href="#technology">Technology</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 text-center">
-            <p className="text-sm uppercase tracking-[0.3em] text-slate-400">
-              Built for agencies, freelancers, consultants, and sales teams
-            </p>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-4">
-              {["Agency", "Marketing", "Consulting", "SaaS"].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-2xl border border-white/10 bg-black/20 px-6 py-5 font-black text-slate-300"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-          </div>
+          <a className="nav-cta" href="#pricing">
+            Get Access <Arrow />
+          </a>
         </div>
-      </section>
+      </nav>
 
-      <section className="px-6 py-20">
-        <div className="mx-auto grid max-w-[1500px] gap-6 lg:grid-cols-2">
-          <div className="rounded-[3rem] border border-red-400/20 bg-red-400/10 p-8">
-            <p className="text-sm uppercase tracking-[0.3em] text-red-200">
-              Before Pilako
-            </p>
-            <h2 className="mt-4 text-4xl font-black">Manual lead chaos</h2>
-            <div className="mt-8 space-y-4 text-lg text-slate-300">
-              <p>✕ Searching businesses manually</p>
-              <p>✕ Copying data into spreadsheets</p>
-              <p>✕ No lead scoring</p>
-              <p>✕ No follow-up tracking</p>
-              <p>✕ Writing outreach from scratch</p>
-            </div>
+      <section className="hero" id="home">
+        <div className="hero-grid" />
+        <div className="hero-glow" />
+
+        <div className="hero-content">
+          <div className="eyebrow">
+            <span className="status-dot" />
+            INTRODUCING PILAKO MATRIX
           </div>
 
-          <div className="rounded-[3rem] border border-cyan-300/20 bg-cyan-300/10 p-8">
-            <p className="text-sm uppercase tracking-[0.3em] text-cyan-200">
-              After Pilako
-            </p>
-            <h2 className="mt-4 text-4xl font-black">One AI sales pipeline</h2>
-            <div className="mt-8 space-y-4 text-lg text-slate-300">
-              <p>✓ Search leads by niche and city</p>
-              <p>✓ Save campaigns automatically</p>
-              <p>✓ Score hot, warm, and cold leads</p>
-              <p>✓ Track follow-ups and deal value</p>
-              <p>✓ Generate AI outreach instantly</p>
-            </div>
-          </div>
-        </div>
-      </section>
+          <h1>
+            SEE THE MARKET
+            <br />
+            <span>DIFFERENTLY.</span>
+          </h1>
 
-      <section id="features" className="px-6 py-20">
-        <div className="mx-auto max-w-[1500px]">
-          <div className="max-w-3xl">
-            <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">
-              Features
-            </p>
-            <h2 className="mt-4 text-5xl font-black">
-              Everything your sales process needs.
-            </h2>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              ["Find leads", "Search businesses by niche and location."],
-              ["Save campaigns", "Keep every search organized inside campaigns."],
-              ["Lead scoring", "Rank opportunities as hot, warm, or cold."],
-              ["CRM pipeline", "Manage status, notes, follow-ups, and deals."],
-              ["AI outreach", "Generate cold emails, follow-ups, and messages."],
-              ["Analytics", "Track pipeline value, forecast, and performance."],
-            ].map(([title, text]) => (
-              <div
-                key={title}
-                className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 transition hover:-translate-y-1 hover:border-cyan-300/30"
-              >
-                <div className="mb-6 h-12 w-12 rounded-2xl bg-cyan-300/20" />
-                <h3 className="text-2xl font-black">{title}</h3>
-                <p className="mt-4 leading-7 text-slate-400">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="pricing" className="px-6 py-20">
-        <div className="mx-auto max-w-[1500px]">
-          <div className="text-center">
-            <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">
-              Pricing
-            </p>
-            <h2 className="mt-4 text-5xl font-black">Simple plans</h2>
-            <p className="mt-4 text-slate-400">
-              Pricing is coming soon. Start testing Pilako today.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              ["Starter", "$29/mo", "For freelancers"],
-              ["Growth", "$79/mo", "For agencies"],
-              ["Agency", "$199/mo", "For teams"],
-            ].map(([plan, price, text]) => (
-              <div
-                key={plan}
-                className="rounded-[2.5rem] border border-white/10 bg-white/[0.04] p-8"
-              >
-                <p className="text-xl font-black">{plan}</p>
-                <h3 className="mt-4 text-5xl font-black">{price}</h3>
-                <p className="mt-3 text-slate-400">{text}</p>
-
-                <div className="mt-8 space-y-3 text-slate-300">
-                  <p>✓ Lead search</p>
-                  <p>✓ Campaign CRM</p>
-                  <p>✓ AI outreach</p>
-                  <p>✓ Analytics dashboard</p>
-                </div>
-
-                <button className="mt-8 w-full rounded-full border border-white/15 bg-white/10 px-6 py-4 font-black hover:bg-white hover:text-black">
-                  Coming soon
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 pb-24">
-        <div className="mx-auto max-w-[1500px] rounded-[3rem] border border-cyan-300/20 bg-gradient-to-br from-cyan-300/15 via-white/[0.04] to-fuchsia-500/15 p-10 text-center">
-          <h2 className="text-5xl font-black">
-            Build your first lead pipeline today.
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">
-            Start searching, saving, scoring, and contacting leads from one AI
-            sales workspace.
+          <p className="hero-description">
+            A structured TradingView indicator built to help traders
+            visualize market behavior, identify important zones and
+            approach decisions with greater clarity.
           </p>
 
-          <div className="mt-8">
-            {!isSignedIn && (
-              <SignInButton mode="modal">
-                <button className="rounded-full bg-white px-8 py-4 text-lg font-black text-black hover:bg-cyan-200">
-                  Get started
-                </button>
-              </SignInButton>
-            )}
+          <div className="hero-actions">
+            <a href="#pricing" className="button-primary">
+              Explore Matrix <Arrow />
+            </a>
+            <a href="#technology" className="button-secondary">
+              Discover the technology
+            </a>
+          </div>
 
-            {isSignedIn && (
-              <a
-                href="/dashboard"
-                className="inline-block rounded-full bg-white px-8 py-4 text-lg font-black text-black hover:bg-cyan-200"
-              >
-                Go to dashboard
-              </a>
-            )}
+          <div className="hero-proof">
+            <span className="proof-line" />
+            <span>TRADING INTELLIGENCE. REDEFINED.</span>
           </div>
         </div>
+
+        <div className="visual-stage" aria-label="PILAKO Matrix 3D visual">
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+          <div className="orbit orbit-three" />
+
+          <div className="matrix-core">
+            <div className="core-top">PILAKO</div>
+            <div className="core-main">M</div>
+            <div className="core-bottom">MATRIX ENGINE</div>
+            <div className="core-light" />
+          </div>
+
+          <div className="floating-card card-top">
+            <span className="mini-label">MARKET STRUCTURE</span>
+            <strong>INTELLIGENCE</strong>
+            <span className="mini-green">● SYSTEM READY</span>
+          </div>
+
+          <div className="floating-card card-bottom">
+            <span className="mini-label">DESIGNED FOR</span>
+            <strong>TRADINGVIEW</strong>
+            <span className="mini-green">PINE SCRIPT V6</span>
+          </div>
+
+          <div className="visual-ring" />
+        </div>
+
+        <div className="hero-bottom">
+          <span>BUILT FOR STRUCTURE</span>
+          <span className="hero-bottom-center">PILAKO / 001</span>
+          <span>POWERED BY PRECISION</span>
+        </div>
       </section>
+
+      <section className="ticker">
+        <div className="ticker-track">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <span key={i}>
+              MARKET STRUCTURE <b>✳</b> SMART VISUALIZATION <b>✳</b>
+              TRADING INTELLIGENCE <b>✳</b> PINE SCRIPT V6 <b>✳</b>
+              MARKET STRUCTURE <b>✳</b>
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <section className="section features-section" id="features">
+        <div className="section-heading">
+          <div className="eyebrow">
+            <span className="status-dot" /> THE MATRIX ADVANTAGE
+          </div>
+          <h2>
+            MORE THAN AN
+            <br />
+            <span>INDICATOR.</span>
+          </h2>
+          <p>
+            A visual trading tool designed around clarity, structure
+            and a more disciplined trading workflow.
+          </p>
+        </div>
+
+        <div className="feature-grid">
+          {features.map((feature) => (
+            <article className="feature-card" key={feature.number}>
+              <div className="feature-top">
+                <span className="feature-icon">{feature.icon}</span>
+                <span className="feature-number">{feature.number}</span>
+              </div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+              <div className="feature-line" />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="technology-section" id="technology">
+        <div className="technology-visual">
+          <div className="tech-glow" />
+          <div className="tech-window">
+            <div className="window-header">
+              <span />
+              <span />
+              <span />
+              <small>PILAKO / MATRIX ENGINE</small>
+            </div>
+
+            <div className="chart-art">
+              <div className="chart-grid" />
+              <div className="chart-zone zone-a">DEMAND ZONE</div>
+              <div className="chart-zone zone-b">SUPPLY ZONE</div>
+              <svg
+                viewBox="0 0 600 280"
+                className="chart-line"
+                fill="none"
+                role="img"
+                aria-label="Illustrative market structure chart"
+              >
+                <defs>
+                  <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#087c61" />
+                    <stop offset="100%" stopColor="#40ffd0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 210 L42 184 L68 196 L100 125 L130 146 L164 100 L192 135 L226 85 L260 118 L294 65 L325 100 L360 45 L395 90 L430 55 L462 82 L500 30 L530 57 L570 18 L600 32"
+                  stroke="url(#lineGradient)"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <div className="chart-caption">
+                <span>ILLUSTRATIVE VISUAL</span>
+                <span>MARKET DATA NOT LIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="technology-copy">
+          <div className="eyebrow">
+            <span className="status-dot" /> BUILT WITH PURPOSE
+          </div>
+          <h2>
+            CLARITY IN
+            <br />
+            EVERY <span>MOVE.</span>
+          </h2>
+          <p>
+            PILAKO Matrix brings its trading logic into a focused visual
+            environment. Its purpose is simple: help you interpret
+            information without unnecessary chart clutter.
+          </p>
+          <ul className="tech-list">
+            <li><span>✓</span> Pine Script v6 technology</li>
+            <li><span>✓</span> TradingView integration</li>
+            <li><span>✓</span> Structured visual analysis</li>
+            <li><span>✓</span> Product updates and improvements</li>
+          </ul>
+          <a href="#pricing" className="text-link">
+            Discover the plans <Arrow />
+          </a>
+        </div>
+      </section>
+
+      <section className="stats-section">
+        <div>
+          <span className="stat-number">01</span>
+          <span className="stat-label">FOCUSED PRODUCT</span>
+        </div>
+        <div>
+          <span className="stat-number">V6</span>
+          <span className="stat-label">PINE SCRIPT</span>
+        </div>
+        <div>
+          <span className="stat-number">24/7</span>
+          <span className="stat-label">DIGITAL ACCESS</span>
+        </div>
+        <div>
+          <span className="stat-number">∞</span>
+          <span className="stat-label">ROOM TO IMPROVE</span>
+        </div>
+      </section>
+
+      <section className="section pricing-section" id="pricing">
+        <div className="section-heading centered">
+          <div className="eyebrow">
+            <span className="status-dot" /> CHOOSE YOUR ACCESS
+          </div>
+          <h2>
+            YOUR NEXT STEP.
+            <br />
+            <span>YOUR MATRIX.</span>
+          </h2>
+          <p>
+            Choose the license that fits your needs. All plans are
+            subject to the final license and access terms.
+          </p>
+        </div>
+
+        <div className="pricing-grid">
+          {plans.map((plan) => (
+            <article
+              className={`price-card ${plan.popular ? "popular" : ""}`}
+              key={plan.name}
+            >
+              {plan.popular && (
+                <div className="popular-label">MOST POPULAR</div>
+              )}
+              <div className="plan-name">{plan.name}</div>
+              <p className="plan-description">{plan.description}</p>
+              <div className="price">
+                <span>$</span>{plan.price}
+                <small>{plan.name === "LIFETIME" ? " / once" : " / month"}</small>
+              </div>
+              <div className="plan-divider" />
+              <ul>
+                {plan.features.map((feature) => (
+                  <li key={feature}><span>✓</span>{feature}</li>
+                ))}
+              </ul>
+              <a
+                className={plan.popular ? "button-primary full-button" : "button-secondary full-button"}
+                href="mailto:hello@pilako.com?subject=PILAKO%20Matrix%20Access"
+              >
+                Request access <Arrow />
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="pricing-note">
+          Prices are proposed launch prices and are not active checkout offers yet.
+        </p>
+      </section>
+
+      <section className="community-section">
+        <div className="community-card">
+          <div className="community-glow" />
+          <div className="eyebrow">
+            <span className="status-dot" /> THE PILAKO COMMUNITY
+          </div>
+          <h2>
+            BE PART OF
+            <br />
+            <span>WHAT'S NEXT.</span>
+          </h2>
+          <p>
+            Get product announcements, release notes and early access
+            opportunities directly from PILAKO.
+          </p>
+          <a
+            href="mailto:hello@pilako.com?subject=PILAKO%20Matrix%20Updates"
+            className="button-primary"
+          >
+            Join the early-access list <Arrow />
+          </a>
+          <div className="community-orb">M</div>
+        </div>
+      </section>
+
+      <section className="section testimonials-section">
+        <div className="section-heading centered">
+          <div className="eyebrow">
+            <span className="status-dot" /> COMMUNITY FEEDBACK
+          </div>
+          <h2>
+            BUILT TO EARN
+            <br />
+            <span>YOUR TRUST.</span>
+          </h2>
+          <p>
+            Real customer feedback will be published here after
+            verified users have tested PILAKO Matrix.
+          </p>
+        </div>
+        <div className="feedback-placeholder">
+          <span className="feedback-symbol">✳</span>
+          <strong>YOUR EXPERIENCE MATTERS.</strong>
+          <p>Verified user stories coming soon.</p>
+        </div>
+      </section>
+
+      <section className="section faq-section" id="faq">
+        <div className="section-heading">
+          <div className="eyebrow">
+            <span className="status-dot" /> NEED TO KNOW
+          </div>
+          <h2>
+            FREQUENTLY
+            <br />
+            <span>ASKED.</span>
+          </h2>
+        </div>
+
+        <div className="faq-list">
+          <details>
+            <summary>What is PILAKO Matrix?</summary>
+            <p>
+              PILAKO Matrix is a TradingView indicator built with Pine
+              Script v6 to provide structured market visualizations.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need TradingView?</summary>
+            <p>
+              Yes. The indicator is designed to be accessed through
+              TradingView. A compatible account is required.
+            </p>
+          </details>
+          <details>
+            <summary>How do I receive access?</summary>
+            <p>
+              After the license and payment process is activated,
+              access instructions will be sent to your registered email.
+            </p>
+          </details>
+          <details>
+            <summary>Does PILAKO guarantee profits?</summary>
+            <p>
+              No. PILAKO Matrix is a technical analysis tool, not
+              financial advice. Trading involves risk and losses are possible.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="footer-top">
+          <div>
+            <Logo />
+            <p className="footer-description">
+              Trading intelligence. Structured visualization.
+              A clearer way to approach the market.
+            </p>
+          </div>
+          <div className="footer-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="mailto:hello@pilako.com">Contact</a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} PILAKO. ALL RIGHTS RESERVED.</span>
+          <span>DESIGNED FOR DISCIPLINED TRADERS.</span>
+        </div>
+        <p className="disclaimer">
+          Trading involves substantial risk. Past performance does not
+          guarantee future results. PILAKO does not provide investment
+          advice or guarantee trading outcomes.
+        </p>
+      </footer>
     </main>
   );
 }
